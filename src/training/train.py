@@ -72,7 +72,10 @@ def evaluate(model, data_loader, device, item_freq=None,
     """
     model.eval()
     all_ranks = []
-    num_special_ids = 1 if keep_unk else 2
+    # num_special_ids = 1 if keep_unk else 2
+    # Luon loai bo PAD (0) va UNK (1) khoi danh sach xep hang
+    # Neu nhan that la UNK, diem se la -1e9 -> Tu dong tinh la TRUOT
+    num_special_ids = 2
 
     for batch_index, batch in enumerate(data_loader):
         if max_batches and batch_index >= max_batches:
