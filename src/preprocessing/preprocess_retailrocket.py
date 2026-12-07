@@ -234,7 +234,7 @@ def main():
     sessions = [s for s in sessions if len(s['item_ids']) >= args.min_len]
     stats['sessions_after_min_len'] = len(sessions)
 
-    # ---- chia tap ----
+    # chia tap
     if args.user_disjoint:
         train_sessions, val_sessions, test_sessions, num_dropped, cut_times = split_by_user(
             sessions, args.train_ratio, args.val_ratio, seed=args.seed)
@@ -264,7 +264,7 @@ def main():
     train_labels = train_split['items'][label_positions]
     item_freq = np.bincount(train_labels, minlength=num_items).astype(np.float32)
 
-    # ---- kiem tra thoi gian (chi khi cat cung theo thoi gian) ----
+    # kiem tra thoi gian (chi khi cat cung theo thoi gian)
     if not args.user_disjoint:
         def time_span(session_list):
             start = min(s['timestamps'][0] for s in session_list)
@@ -325,7 +325,7 @@ def main():
 
     print(json.dumps(stats, indent=2))
 
-    # ---- in ty le loai UNK de theo doi ----
+    # in ty le loai UNK de theo doi
     print('TY LE MAU BI LOAI VI NHAN LA <UNK>')
     for split_name in ('train', 'val', 'test'):
         split_stats = stats[split_name]

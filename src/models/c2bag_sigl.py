@@ -65,7 +65,7 @@ class C2BAG_SIGL(nn.Module):
         self.temperature = float(getattr(args, 'temperature', 1.0))
         self.num_special_ids = 2
 
-        # ---- Primal-Dual: lambda la he so nhan Lagrange, cap nhat sau moi buoc ----
+        # Primal-Dual: lambda la he so nhan Lagrange, cap nhat sau moi buoc
         self.primal_dual = bool(getattr(args, 'primal_dual', False))
         self.eta_lambda = float(getattr(args, 'eta_lambda', 0.01))
         self.sparse_tol = float(getattr(args, 'sparse_tol', 1e-3))

@@ -123,12 +123,9 @@ def aggregate_results(results_by_variant, seeds):
 
 def print_table(table):
     """In bang mean ± std ra terminal."""
-    print("\n" + "=" * 100)
     print("KET QUA ABLATION STUDY (mean ± std qua cac seed)")
-    print("=" * 100)
     print("%-22s %-6s %-20s %-20s %-20s %-20s"
           % ('Bien the', '#seed', 'Recall@20', 'MRR@20', 'NDCG@20', 'IPS-Recall@20'))
-    print("-" * 100)
     for row in table:
         print("%-22s %-6d %.4f ± %.4f    %.4f ± %.4f    %.4f ± %.4f    %.4f ± %.4f"
               % (row['variant'], row['num_seeds'],
@@ -136,7 +133,6 @@ def print_table(table):
                  row['mrr20_mean'], row['mrr20_std'],
                  row['ndcg20_mean'], row['ndcg20_std'],
                  row['ips20_mean'], row['ips20_std']))
-    print("=" * 100)
 
 
 def write_csv(path, table):
@@ -188,9 +184,7 @@ def main():
     for variant_name, variant_args in VARIANTS:
         if args.only and variant_name != args.only:
             continue
-        print("\n" + "=" * 80)
         print("BIEN THE: %s" % variant_name)
-        print("=" * 80)
         results_by_variant[variant_name] = {}
         for seed in seeds:
             result = run_one(

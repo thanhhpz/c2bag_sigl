@@ -401,7 +401,7 @@ def main():
         device = args.device
     print('Thiet bi:', device)
 
-    # ---- du lieu ----
+    # du lieu
     meta = load_pickle(os.path.join(args.data_dir, 'meta.pkl'))
     splits = {
         split_name: load_pickle(os.path.join(args.data_dir, split_name + '.pkl'))
@@ -425,7 +425,7 @@ def main():
     val_loader = make_data_loader('val', False)
     test_loader = make_data_loader('test', False)
 
-    # ---- mo hinh ----
+    # mo hinh
     model = C2BAG_SIGL(num_items, item_freq, args).to(device)
     num_params = sum(p.numel() for p in model.parameters())
     print('So tham so: {:,}'.format(num_params))
@@ -438,7 +438,7 @@ def main():
         args.out_dir, 'retailrocket_%s_seed%d' % (args.tag, args.seed))
     os.makedirs(save_dir, exist_ok=True)
 
-    # ---- huan luyen + danh gia ----
+    # huan luyen + danh gia
     trainer = Trainer(
         model, train_loader, val_loader, test_loader,
         optimizer, args, device, save_dir, item_freq=item_freq)
