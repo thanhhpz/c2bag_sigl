@@ -326,9 +326,7 @@ def main():
     print(json.dumps(stats, indent=2))
 
     # ---- in ty le loai UNK de theo doi ----
-    print('\n' + '=' * 60)
     print('TY LE MAU BI LOAI VI NHAN LA <UNK>')
-    print('=' * 60)
     for split_name in ('train', 'val', 'test'):
         split_stats = stats[split_name]
         ratio = split_stats['dropped_unk_ratio']
@@ -338,7 +336,6 @@ def main():
               % (split_name, ratio * 100, num_before - num_after, num_before))
         if ratio > 0.2:
             print('    CANH BAO: ty le UNK > 20%% -> co the lam thoi phong metric!')
-    print('=' * 60)
 
 
 if __name__ == '__main__':

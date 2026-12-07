@@ -262,11 +262,9 @@ class Trainer:
 
         # canh bao chua hoi tu
         if self.best_epoch >= args.epochs - 2:
-            print('\n' + '=' * 60)
             print('CANH BAO: best_epoch=%d gan epoch cuoi (%d)'
                   % (self.best_epoch, args.epochs))
             print('-> Mo hinh co the CHUA HOI TU. Nen tang --epochs.')
-            print('=' * 60)
 
     def test(self):
         """
@@ -364,13 +362,11 @@ class Trainer:
 
         # canh bao gamma_test = 0 lam mat tac dung debias
         if self.args.train_gamma > 0 and self.args.test_gamma == 0.0:
-            print('\n' + '=' * 60)
             print('CANH BAO: train_gamma=%.2f > 0 nhung test_gamma=0'
                   % self.args.train_gamma)
             print('-> Logit Adjustment o pha suy luan bi VO HIEU HOA.')
             print('-> Mo hinh chi BOOST item pho bien, KHONG debias that su.')
             print('-> Nen chay them voi --test_gamma 0.25 hoac 0.5 de so sanh.')
-            print('=' * 60)
 
         # luu ket qua
         np.savez(
