@@ -1,0 +1,13 @@
+# dữ liệu và checkpoint
+data/raw/
+data/processed/
+results/**/*.pth
+results/**/*.npz
+checkpoints/
+logs/
+
+# môi trường và IDE
+.idea/
+__pycache__/
+*.pyc
+.venv/
