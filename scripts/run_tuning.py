@@ -3,6 +3,7 @@ run_tuning.py - Tu dong chay Grid Search 14 cau hinh sieu tham so chuan khoa hoc
 - Co tinh doi xung quanh diem neo.
 - Bao phu cac tham so dac thu cua C2BAG-SIGL (mp_layers, rho_target, behavior_loss_weight).
 - Tuyet doi chi dung tap Validation de chon tham so.
+- Tu dong luu bo tham so tot nhat ra file 'best_hp.json'.
 """
 import argparse
 import json
@@ -11,7 +12,7 @@ import subprocess
 import sys
 import time
 
-# BO 14 CAU HINH SIEU THAM SO 
+# BO 14 CAU HINH SIEU THAM SO
 GRID_CONFIGS = [
     # 1. Diem neo mac dinh (Anchor / Default)
     {'tag': 'hp_default',       'args': {}},
@@ -55,8 +56,8 @@ def config_to_cli_args(config):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--seeds', default='42', help='Danh sach seed, phan cach bang dau phay, vd: 42 hoac 42,43,44')
-    parser.add_argument('--max_epochs', type=int, default=60, help='So epoch toi da cho moi lan chay')
+    parser.add_argument('--seeds', default='42', help='Danh sach seed, phan cach bang dau phay')
+    parser.add_argument('--max_epochs', type=int, default=60, help='So epoch toi da')
     parser.add_argument('--out_dir', default='results/tuning', help='Thu muc luu ket qua')
     args = parser.parse_args()
 
@@ -77,7 +78,7 @@ def main():
             # Duong dan luu ket qua
             result_path = os.path.join(args.out_dir, f'retailrocket_{tag}_seed{seed}', 'result.json')
             
-            # Neu da co ket qua thi bo qua (tranh chay lai khi bi ngat)
+            # Neu da co ket qua thi bo qua
             if os.path.exists(result_path):
                 print(f"[{i}/{len(GRID_CONFIGS)}] [SKIP] {tag} seed={seed} (da co ket qua)")
             else:
@@ -113,10 +114,10 @@ def main():
                 'val_recall20': mean_val,
                 'best_epochs': best_epochs,
             })
-            print(f"  -> Val Recall@20 (TB {len(val_recalls)} seed): {mean_val:.4f} (best_epoch={best_epochs})")
+            print(f"  -> Val Recall@20 (TB {len(val_recalls)} seed): {mean_val:.4f}")
 
     if not results:
-        print("\nKhong co ket qua nao duoc ghi nhan. Kiem tra lai loi o tren.")
+        print("\nKhong co ket qua nao duoc ghi nhan.")
         return
 
     # Sap xep va in bang xep hang
@@ -136,12 +137,18 @@ def main():
     print(f"   Tham so: {best['args'] if best['args'] else 'Mac dinh'}")
     print(f"   Tong thoi gian: {(time.time() - start_time) / 60:.1f} phut")
 
-    # Luu ket qua ra file
+    # 1. Luu bang xep hang ra file JSON
     out_json = os.path.join(args.out_dir, 'grid_search_results.json')
     with open(out_json, 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
+    
+    # 2. Luu bo tham so tot nhat ra file rieng de dung cho Train chinh
+    best_hp_path = 'best_hp.json'
+    with open(best_hp_path, 'w') as f:
+        json.dump(best['args'], f, indent=2)
+
     print(f"\nDa luu ket qua chi tiet vao: {out_json}")
-    print("Ban co the mo file nay de lay so lieu dien vao Bang 4-3 trong bao cao.")
+    print(f"Da luu bo tham so tot nhat vao: {best_hp_path}")
 
 
 if __name__ == '__main__':

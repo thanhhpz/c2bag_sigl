@@ -346,7 +346,7 @@ class Trainer:
         if (self.args.test_gamma == 0.0
                 and self.args.eval_gamma_extra > 0
                 and hasattr(self.model, 'debias_scorer')):
-            print('\n--- Danh gia bo sung voi test_gamma=%.2f ---'
+            print('\n Danh gia bo sung voi test_gamma=%.2f '
                   % self.args.eval_gamma_extra)
             self.model.debias_scorer.test_gamma.fill_(self.args.eval_gamma_extra)
             extra_ranks = evaluate(
